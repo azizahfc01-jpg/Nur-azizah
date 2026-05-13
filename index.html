@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotong Royong</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            background: linear-gradient(135deg,#ffd6e7,#ff9ec7);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+        }
+
+        .container{
+            width:90%;
+            max-width:700px;
+            background:white;
+            border-radius:25px;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            position:relative;
+        }
+
+        h1{
+            color:#ff4f93;
+            margin-bottom:15px;
+            font-size:32px;
+        }
+
+        p{
+            color:#555;
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        .stickers{
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            padding:14px 35px;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        #yesBtn{
+            background:#ff4f93;
+            color:white;
+            margin-right:15px;
+        }
+
+        #yesBtn:hover{
+            transform:scale(1.08);
+        }
+
+        #noBtn{
+            background:#ffc0d8;
+            color:#ff2f7c;
+            position:absolute;
+        }
+
+        #message{
+            margin-top:35px;
+            font-size:22px;
+            font-weight:bold;
+            color:#ff4f93;
+            min-height:40px;
+        }
+
+        .floating{
+            position:absolute;
+            font-size:30px;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .one{
+            top:20px;
+            left:20px;
+        }
+
+        .two{
+            top:20px;
+            right:20px;
+        }
+
+        .three{
+            bottom:20px;
+            left:30px;
+        }
+
+        .four{
+            bottom:20px;
+            right:30px;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform:translateY(0);
+            }
+            50%{
+                transform:translateY(-12px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="floating one">🌸</div>
+        <div class="floating two">💖</div>
+        <div class="floating three">🤝</div>
+        <div class="floating four">✨</div>
+
+        <div class="stickers">
+            🌷 🤝 💕 🌸
+        </div>
+
+        <h1>Gotong Royong</h1>
+
+        <p>
+            Mau ikut menjaga kebersihan dan semangat gotong royong bersama?
+        </p>
+
+        <button class="btn" id="yesBtn">
+            Mau
+        </button>
+
+        <button class="btn" id="noBtn">
+            Tidak
+        </button>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script>
+
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const message = document.getElementById("message");
+        const container = document.querySelector(".container");
+
+        // posisi awal tombol tidak
+        noBtn.style.top = "230px";
+        noBtn.style.left = "390px";
+
+        function moveButton(){
+
+            const containerWidth = container.offsetWidth - 100;
+            const containerHeight = container.offsetHeight - 70;
+
+            const randomX = Math.random() * containerWidth;
+            const randomY = Math.random() * containerHeight;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        // saat kursor mendekat
+        noBtn.addEventListener("mouseover", moveButton);
+
+        // saat di hp disentuh
+        noBtn.addEventListener("touchstart", function(e){
+            e.preventDefault();
+            moveButton();
+        });
+
+        // tombol mau
+        yesBtn.addEventListener("click", function(){
+
+            message.innerHTML =
+            "💖 Hebat! Bersama kita bisa menciptakan lingkungan yang bersih, indah, dan penuh semangat gotong royong! 🤝✨";
+
+            noBtn.style.display = "none";
+            yesBtn.innerHTML = "Terima kasih 💕";
+        });
+
+    </script>
+
+</body>
+</html>
